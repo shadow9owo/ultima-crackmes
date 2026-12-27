@@ -11,7 +11,7 @@ ultima v1
 - lang c/c++ (w libc headers)
 - compiler mingw gcc
 - platform : multi
-- note : "watch yo step"
+- note : "watch your step"
 - arch : win32,elf64
 
 credits
