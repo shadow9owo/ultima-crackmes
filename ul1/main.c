@@ -34,11 +34,6 @@ size_t hex_to_bytes(const char* hex, unsigned char* out)
     return len / 2;
 }
 
-void GNU_GCC_1()
-{
-    return;
-}
-
 void refresh()
 {
     char buffer[32];
@@ -72,7 +67,7 @@ void init()
 bool checksum()
 {
     char buffer[32];
-    sprintf(buffer, "%lu", 1920);
+    sprintf(buffer, "%lu", 1920UL);
     unsigned short chk = fl_checksum(buffer);
 #ifdef DEBUG
     printf("checksum %hu\n", chk);
@@ -96,13 +91,13 @@ bool checksum()
     } else {
         memcpy(main_key, combined, combined_len);
     }
-    key_set ks;
-    generate_sub_keys(main_key, &ks);
+    key_set ks[KEY_SET_COUNT] = {0};
+    generate_sub_keys(main_key, ks);
 
     unsigned char plaintext[8] = { 'C','R','A','C','K','M','E','!' };
     unsigned char processed[8] = {0};
 
-    process_message(plaintext, processed, &ks, ENCRYPTION_MODE);
+    process_message(plaintext, processed, ks, ENCRYPTION_MODE);
 
 #ifdef DEBUG
     {
@@ -188,24 +183,8 @@ void checker()
     }
 }
 
-void GNU_GCC_2()
-{
-    return;
-}
-
-void (*f1)() = GNU_GCC_1;
-void (*f3)() = GNU_GCC_2;
-
 int main()
 {
-    size_t region_size = (char*)f3 - (char*)f1;
-    #ifdef DEBUG
-        printf("%zu\n", region_size);
-    #endif
-    if (region_size != 4294967280)
-    {
-        return -1;
-    }
     init();
 #ifdef DEBUG
     fprintf(stdout, "%lu\n", timegen);

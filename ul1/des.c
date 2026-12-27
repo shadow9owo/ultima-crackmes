@@ -150,8 +150,11 @@ void generate_sub_keys(unsigned char* main_key, key_set* key_sets) {
 	int shift_size;
 	unsigned char shift_byte, first_shift_bits, second_shift_bits, third_shift_bits, fourth_shift_bits;
 
-	for (i=0; i<8; i++) {
-		key_sets[0].k[i] = 0;
+	/* round keys are built with |=, so every k has to start at 0 */
+	for (i=0; i<KEY_SET_COUNT; i++) {
+		for (j=0; j<8; j++) {
+			key_sets[i].k[j] = 0;
+		}
 	}
 
 	for (i=0; i<56; i++) {

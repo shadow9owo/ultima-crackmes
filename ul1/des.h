@@ -4,6 +4,9 @@
 #define ENCRYPTION_MODE 1
 #define DECRYPTION_MODE 0
 
+/* 1 starting set + 16 round keys. generate_sub_keys() writes all of them */
+#define KEY_SET_COUNT 17
+
 typedef struct {
 	unsigned char k[8];
 	unsigned char c[4];
