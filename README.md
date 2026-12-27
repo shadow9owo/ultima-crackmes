@@ -7,7 +7,7 @@ mostly in asm & c/c++
 currently contains : 
 
 ultima v1 
-- diff medium - hard
+- diff easy - medium
 - lang c/c++ (w libc headers)
 - compiler mingw gcc
 - platform : multi
